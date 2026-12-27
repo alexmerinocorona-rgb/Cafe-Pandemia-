@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101513" />
+  <title>Café Pandemia — El juego</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Café Pandemia inicio"><span class="brand-mark">CP</span><span>CAFÉ <b>PANDEMIA</b></span></a>
+    <div class="top-meta"><span class="live-dot"></span> EDICIÓN ESPECIAL · 2026</div>
+  </header>
+  <main id="app">
+    <section class="screen hero-screen" id="home-screen">
+      <div class="eyebrow"><span></span> SIETE AÑOS DE LECTURAS</div>
+      <h1>¿Cuánto recuerdas<br><em>de lo que leímos?</em></h1>
+      <p class="hero-copy">Lecturas de 2020 a 2026. 314 textos. 226 autores.<br>Ha llegado el momento de ponerla a prueba.</p>
+      <div class="home-panel">
+        <div class="field-wrap"><label>ELIGE QUIÉN ERES</label><div class="player-select" id="player-select" role="group" aria-label="Seleccionar jugador"><button type="button" class="player-choice" data-player="Merino">Merino</button><button type="button" class="player-choice" data-player="Castor">Castor</button><button type="button" class="player-choice" data-player="Chore">Chore</button><button type="button" class="player-choice" data-player="Ramón">Ramón</button></div></div>
+        <button class="primary-btn" id="create-room" disabled>Crear partida <span>↗</span></button>
+        <div class="join-divider"><span></span> O ÚNETE A UNA PARTIDA <span></span></div>
+        <div class="join-row"><input id="room-code-input" maxlength="6" placeholder="CÓDIGO" aria-label="Código de partida"/><button class="secondary-btn" id="join-room">Entrar</button></div>
+        <p class="micro-note" id="home-message">15 preguntas · una por categoría · 30 segundos por pregunta</p>
+      </div>
+      <div class="stats-strip">
+        <div><strong id="stat-texts">314</strong><span>TEXTOS</span></div><i></i><div><strong id="stat-authors">226</strong><span>AUTORES</span></div><i></i><div><strong id="stat-countries">51</strong><span>PAÍSES</span></div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="lobby-screen">
+      <div class="screen-topline"><button class="text-btn hidden" id="back-home" type="button">← Inicio</button><span class="pill">SALA DE JUEGO</span></div>
+      <div class="lobby-heading"><div class="eyebrow">LA MESA ESTÁ CASI LISTA</div><h2>Reúne al<br><em>club de lectura.</em></h2><p id="lobby-heading-copy">Comparte el código con los otros tres jugadores. La partida empieza cuando estén los cuatro.</p></div>
+      <div class="room-code-card"><span>CÓDIGO DE SALA</span><strong id="room-code">------</strong><button id="copy-code" class="copy-btn">Copiar código</button></div>
+      <div class="players-grid" id="players-grid"></div>
+      <div class="lobby-footer"><div class="connection-note"><span class="live-dot"></span><span id="lobby-status">Sala de demostración creada en este dispositivo.</span></div><button class="primary-btn" id="start-room" disabled>Esperando jugadores (1/4)</button></div>
+      <p class="micro-note centered">Las respuestas permanecen ocultas hasta que todos respondan o se agoten los 30 segundos.</p>
+    </section>
+
+    <section class="screen hidden" id="quiz-screen">
+      <div class="quiz-top"><button class="text-btn hidden" id="quit-quiz" type="button">✕ Salir</button><div class="quiz-progress"><span id="question-counter">PREGUNTA 01 / 15</span><div class="progress-track"><div id="progress-fill"></div></div></div><div class="timer"><span>TIEMPO</span><strong id="timer-value">30</strong></div></div>
+      <div class="quiz-content"><div class="category-label" id="category-label">01 / ¿CUÁL LEÍMOS?</div><h2 id="question-title">¿Cuál de estos textos aparece en nuestro registro atribuido a Franz Kafka?</h2><p class="question-hint" id="question-hint">Selecciona una respuesta.</p><div class="answers-grid" id="answers-grid"></div><div class="answer-feedback hidden" id="answer-feedback"></div><button class="primary-btn hidden" id="next-question">Siguiente pregunta <span>→</span></button></div>
+    </section>
+
+    <section class="screen hidden" id="result-screen">
+      <div class="eyebrow">FIN DE LA PARTIDA</div><h2>La memoria<br><em>está servida.</em></h2><div class="result-score"><span>TU PUNTUACIÓN</span><strong id="final-score">0</strong><small>puntos</small></div><div class="result-detail" id="result-detail"></div><button class="primary-btn" id="play-again">Volver al inicio <span>↗</span></button>
+    </section>
+  </main>
+  <footer><span>CAFÉ PANDEMIA</span><span>UN JUEGO ENTRE LECTORES</span></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
